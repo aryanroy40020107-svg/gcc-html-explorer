@@ -10,74 +10,80 @@ from collections import defaultdict
 
 VERSION_META = [
     {
-        "tag": "jdk7-b147",
-        "era": "Birth Era (OpenJDK Git Baseline, 2011)",
-        "notes": "Earliest OpenJDK tag in Git: classic javac bytecode compiler paired with HotSpot's template bytecode interpreter and C1 + C2 ('Sea of Nodes') JIT compilers.",
+        "tag": "gcc-2.0",
+        "era": "Early Era: Classic GCC 2.x RTL Compiler (1992)",
+        "notes": "Early GCC 2.x release in the GCC mirror repository: C parser, RTL generation, and register reload passes prior to gcc-2.95.3.",
         "start_files": [
-            "langtools/src/share/classes/com/sun/tools/javac/main/JavaCompiler.java",
-            "hotspot/src/share/vm/opto/compile.cpp",
-            "hotspot/src/share/vm/interpreter/bytecodeInterpreter.cpp",
+            "c-parse.y",
+            "expr.c",
+            "reload.c",
+            "toplev.c",
+            "gcc/c-parse.y",
+            "gcc/expr.c",
+            "gcc/reload.c",
+            "gcc/toplev.c",
         ],
     },
     {
-        "tag": "jdk-11+28",
-        "era": "1st Breakthrough: Jigsaw Modularity & Concurrent ZGC (2018)",
-        "notes": "Reorganized the JDK into clean modules (src/jdk.compiler/, src/hotspot/) and introduced ZGC (sub-millisecond colored-pointer concurrent garbage collector).",
+        "tag": "gcc-2.95.3",
+        "era": "1st Breakthrough: Peak Pre-SSA Multi-Target GCC (2001)",
+        "notes": "Matured RTL instruction scheduling, register coloring, and multi-architecture backends right before the GIMPLE / tree-ssa rewrite.",
         "start_files": [
-            "src/jdk.compiler/share/classes/com/sun/tools/javac/main/JavaCompiler.java",
-            "src/hotspot/share/opto/compile.cpp",
-            "src/hotspot/share/gc/z/zDriver.cpp",
+            "gcc/c-parse.y",
+            "gcc/expr.c",
+            "gcc/reload.c",
+            "gcc/toplev.c",
         ],
     },
     {
-        "tag": "jdk-21+35",
-        "era": "2nd Breakthrough: Virtual Threads (Loom) & Generational ZGC (2023)",
-        "notes": "Rewrote JVM stack-frame continuations (continuationFreezeThaw.cpp) to mount millions of lightweight virtual threads onto OS carrier threads, plus Generational ZGC.",
+        "tag": "gcc-4.8.5",
+        "era": "2nd Breakthrough: GIMPLE-SSA + Switch to C++ (2013)",
+        "notes": "Introduced GIMPLE + SSA high-level IR before RTL and moved GCC's implementation toward C++.",
         "start_files": [
-            "src/hotspot/share/runtime/continuationFreezeThaw.cpp",
-            "src/hotspot/share/opto/compile.cpp",
-            "src/hotspot/share/gc/z/zDriver.cpp",
+            "gcc/c/c-parser.c",
+            "gcc/gimple.c",
+            "gcc/tree-ssa.c",
+            "gcc/passes.c",
         ],
     },
     {
-        "tag": "jdk-latest",
-        "era": "Latest Resolved OpenJDK Snapshot",
-        "notes": "Newest jdk-<num>+<build> tag resolved dynamically from openjdk/jdk across javac, HotSpot interpreter, C1/C2 JIT, runtime, and ZGC.",
+        "tag": "gcc-latest",
+        "era": "Latest Resolved GCC Snapshot",
+        "notes": "Newest GCC release tag resolved dynamically across the C frontend, GIMPLE/SSA optimizers, RTL pass pipeline, and i386 machine descriptions.",
         "start_files": [
-            "src/jdk.compiler/share/classes/com/sun/tools/javac/main/JavaCompiler.java",
-            "src/hotspot/share/opto/compile.cpp",
-            "src/hotspot/share/runtime/continuationFreezeThaw.cpp",
+            "gcc/c/c-parser.cc",
+            "gcc/gimple.cc",
+            "gcc/tree-ssa.cc",
+            "gcc/passes.cc",
         ],
     },
 ]
 
 VERSIONS = [v["tag"] for v in VERSION_META]
-VALID_EXTS = (".java", ".cpp", ".cc", ".c", ".hpp", ".h")
-SKIP_DIRS = {".git", "test", "tests", "docs", "make"}
+VALID_EXTS = (".cc", ".cpp", ".c", ".h", ".hpp", ".y", ".md", ".def")
+SKIP_DIRS = {".git", "testsuite", "doc", "po", "contrib", "libstdc++-v3", "libgomp", "libitm"}
 
 IGNORE_WORDS = {
     "if", "else", "for", "while", "do", "switch", "case", "default", "break",
     "continue", "return", "goto", "sizeof", "typedef", "struct", "union", "enum",
-    "class", "interface", "namespace", "template", "typename", "using", "public",
-    "private", "protected", "virtual", "override", "final", "static", "extern",
-    "const", "constexpr", "volatile", "inline", "abstract", "synchronized",
-    "throws", "throw", "try", "catch", "finally", "new", "this", "super",
-    "extends", "implements", "package", "import", "void", "boolean", "byte",
-    "char", "short", "int", "long", "float", "double", "bool", "auto", "signed",
-    "unsigned", "NULL", "nullptr", "null", "true", "false", "String", "Object",
+    "class", "namespace", "template", "typename", "using", "public", "private",
+    "protected", "virtual", "override", "final", "static", "extern", "const",
+    "constexpr", "volatile", "inline", "void", "char", "short", "int", "long",
+    "float", "double", "bool", "auto", "signed", "unsigned", "NULL", "nullptr",
+    "true", "false", "tree", "rtx", "gimple", "basic_block", "edge",
 }
 
 CORE_PRIMITIVES = {
-    "compile", "parseFiles", "enterTrees", "attribute", "flow", "desugar", "generate",
-    "Compile", "Optimize", "PhaseGVN", "PhaseIterGVN", "Ideal", "Value", "Identity",
-    "Matcher", "CompileBroker", "compile_method", "TemplateInterpreter",
-    "freeze", "thaw", "Continuation", "ZDriver", "oopDesc",
+    "expand_expr", "emit_insn", "gen_rtx_SET", "reload", "rest_of_compilation",
+    "gimplify_expr", "gimple_build_assign", "execute_pass_list", "pass_manager",
+    "c_parser_statement", "build_function_call", "force_reg", "copy_to_reg",
+    "SSA_NAME_DEF_STMT", "TREE_CODE", "GET_CODE", "XEXP", "SET_DEST", "SET_SRC",
 }
 
 MACRO_DEF_RE = re.compile(r"^\s*#\s*define\s+([a-zA-Z_]\w*)(.*)")
-CPP_FUNC_RE = re.compile(r"^[a-zA-Z_][\w:<>\s\*&]*?\b([a-zA-Z_]\w*)\s*\([^;]*?\)\s*(?:const\s*)?(?:override\s*)?\{?\s*$")
-JAVA_DEF_RE = re.compile(r"^\s*(?:public|protected|private|static|final|abstract|synchronized|\s)*[\w<>\[\],\s]+\s+([a-zA-Z_]\w*)\s*\([^;]*\)\s*(?:throws\s+[\w,\s]+)?\{?\s*$")
-TYPE_DEF_RE = re.compile(r"^\s*(?:public\s+|private\s+|protected\s+|abstract\s+|final\s+|static\s+)*(?:class|interface|enum|record|struct)\s+([a-zA-Z_]\w*)")
+C_FUNC_RE = re.compile(r"^[a-zA-Z_][\w:<>\s\*&]*?\b([a-zA-Z_]\w*)\s*\([^;]*?\)\s*(?:const\s*)?(?:override\s*)?\{?\s*$")
+TYPE_DEF_RE = re.compile(r"^\s*(?:typedef\s+)?(?:struct|class|union|enum)\s+([a-zA-Z_]\w*)")
+MD_DEF_RE = re.compile(r'^\(define_(?:insn|expand|split|peephole2)\s+"([^"]+)"')
 INCLUDE_RE = re.compile(r"^(\s*#\s*include\s*)(&quot;|&lt;)([^&]+)(&quot;|&gt;)")
 
 
@@ -99,16 +105,22 @@ def index_version(files: dict):
     defs = defaultdict(list)
     tooltips = {}
     for path, text in files.items():
-        is_java = path.endswith(".java")
-        rxs = (TYPE_DEF_RE, JAVA_DEF_RE) if is_java else (MACRO_DEF_RE, CPP_FUNC_RE, TYPE_DEF_RE)
+        is_md = path.endswith(".md")
         for idx, line in enumerate(text.splitlines(), 1):
-            for rx in rxs:
-                m = rx.match(line)
-                if m and m.group(1) not in IGNORE_WORDS:
+            if is_md:
+                m = MD_DEF_RE.match(line)
+                if m:
                     sym = m.group(1)
                     defs[sym].append([path, idx])
                     tooltips.setdefault(sym, line.strip()[:120])
-                    break
+            else:
+                for rx in (MACRO_DEF_RE, C_FUNC_RE, TYPE_DEF_RE):
+                    m = rx.match(line)
+                    if m and m.group(1) not in IGNORE_WORDS:
+                        sym = m.group(1)
+                        defs[sym].append([path, idx])
+                        tooltips.setdefault(sym, line.strip()[:120])
+                        break
 
     known = set(defs.keys())
     def_locs = {tuple(loc) for locs in defs.values() for loc in locs}
@@ -175,7 +187,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <a href="{root_rel}index.html" style="color:#58a6ff;text-decoration:none;font-weight:bold;">OpenJDK &amp; HotSpot JIT Explorer</a>
+  <a href="{root_rel}index.html" style="color:#58a6ff;text-decoration:none;font-weight:bold;">GCC Architecture Timeline Explorer</a>
   <select onchange="switchVersion(this.value)">{version_options}</select>
   <span>{path}</span>
   <button onclick="toggleNotes()">Notes &amp; PDFs</button>
@@ -191,7 +203,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <option value="file:{path}">File: {path}</option>
       <option value="mod:{module_dir}">Module: {module_dir}/</option>
     </select>
-    <textarea id="note-text" placeholder="Write javac, C2 Sea-of-Nodes JIT, ZGC, or Virtual Thread notes here..."></textarea>
+    <textarea id="note-text" placeholder="Write GIMPLE, SSA, RTL, or x86 machine description notes here..."></textarea>
     <input type="file" id="note-file" accept="image/*,.pdf" multiple>
     <div style="display:flex;gap:6px;">
       <button onclick="saveVault()">Unlock / Save</button>
@@ -235,7 +247,7 @@ function toggleNotes() {{
 
 function openDB() {{
   return new Promise((res, rej) => {{
-    const req = indexedDB.open("OpenJDKStudyVault", 1);
+    const req = indexedDB.open("GCCStudyVault", 1);
     req.onupgradeneeded = () => req.result.createObjectStore("notes");
     req.onsuccess = () => res(req.result);
     req.onerror = () => rej(req.error);
@@ -337,7 +349,7 @@ def main():
         print(f"Indexing & rendering {tag}...")
         files = version_files[tag]
         all_paths = set(files.keys())
-        inc_roots = sorted({str(pathlib.PurePosixPath(p).parent) for p in all_paths if p.endswith((".h", ".hpp"))})
+        inc_roots = sorted({str(pathlib.PurePosixPath(p).parent) for p in all_paths if p.endswith((".h", ".hpp", ".def"))})
         xref, tooltips = index_version(files)
         known = set(xref.keys())
 
@@ -355,7 +367,7 @@ def main():
             code_rows = []
 
             for idx, raw_line in enumerate(text.splitlines(), 1):
-                for rx in (CPP_FUNC_RE, JAVA_DEF_RE, TYPE_DEF_RE):
+                for rx in (C_FUNC_RE, MD_DEF_RE):
                     m = rx.match(raw_line)
                     if m and m.group(1) not in IGNORE_WORDS and len(pills) < 12:
                         pills.append(f'<a class="pill" href="#L{idx}">{html.escape(m.group(1))}</a>')
@@ -422,7 +434,7 @@ def main():
             f'<a href="../index.html" style="color:#58a6ff;">← All Versions</a>'
             f'<h2>{html.escape(tag)} — {html.escape(v["era"])}</h2>'
             f'<p>{html.escape(v["notes"])}</p>'
-            f'<h3>Start Here (Core Compiler &amp; JIT Entry Points)</h3><ul>{quick_links}</ul>'
+            f'<h3>Start Here (Core Parser, GIMPLE-SSA &amp; RTL Files)</h3><ul>{quick_links}</ul>'
             f'<h3>All Indexed Files ({len(files)})</h3><ul>{file_list}</ul>'
             f'</body></html>',
             encoding="utf-8",
@@ -441,7 +453,7 @@ def main():
             f"<tr>"
             f'<td><a href="{tag}/index.html" style="color:#58a6ff;font-weight:bold;">{html.escape(tag)}</a></td>'
             f'<td>{html.escape(v["era"])}</td>'
-            f"<td>openjdk/jdk</td>"
+            f"<td>gcc-mirror/gcc</td>"
             f"<td>{count} files</td>"
             f"<td>{start_html}</td>"
             f'<td>{html.escape(v["notes"])}</td>'
@@ -452,7 +464,7 @@ def main():
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>OpenJDK &amp; HotSpot JIT Architecture Timeline Explorer</title>
+<title>GNU Compiler Collection (GCC) Architecture Timeline Explorer</title>
 <style>
   body {{ background: #0d1117; color: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 32px; max-width: 1220px; margin: auto; }}
   h1 {{ color: #f0f6fc; }}
@@ -462,8 +474,8 @@ def main():
 </style>
 </head>
 <body>
-<h1>OpenJDK &amp; HotSpot JVM Architecture Timeline Explorer</h1>
-<p>Traces Java's dual-compiler pipeline—ahead-of-time javac bytecode generation paired with HotSpot's runtime profiling C1/C2 ("Sea of Nodes") JIT compilers, ZGC, and Project Loom Virtual Threads—from OpenJDK 7 to the latest release.</p>
+<h1>GNU Compiler Collection (GCC) Architecture Timeline Explorer</h1>
+<p>Traces GCC across historical releases in <code>gcc-mirror/gcc</code>—from early GCC 2.x through pre-SSA GCC (<code>releases/gcc-2.95.3</code>) and GIMPLE-SSA (<code>releases/gcc-4.8.5</code>) to the latest resolved release—sliced to the C frontend, GIMPLE/SSA optimizers, RTL pass pipeline, and x86 (i386) machine descriptions.</p>
 <table>
   <thead>
     <tr>
