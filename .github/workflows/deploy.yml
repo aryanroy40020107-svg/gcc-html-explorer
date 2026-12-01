@@ -23,11 +23,11 @@ jobs:
           git config --global advice.detachedHead false
           mkdir -p /tmp/repos
 
-          # 1. Early GCC 2.0 baseline
-          git clone --depth 1 --filter=blob:none --sparse --branch releases/gcc-2.0 \
-            https://github.com/gcc-mirror/gcc.git /tmp/repos/gcc-2.0
-          git -C /tmp/repos/gcc-2.0 sparse-checkout set --no-cone \
-            '*.c' '*.h' '*.y' '*.def' 'gcc/*.c' 'gcc/*.h' 'gcc/*.y' 'gcc/*.def' 'gcc/config/i386/*'
+          # 1. Early GCC 2.8 baseline
+          git clone --depth 1 --filter=blob:none --sparse --branch releases/gcc-2.8.0 \
+            https://github.com/gcc-mirror/gcc.git /tmp/repos/gcc-2.8.0
+          git -C /tmp/repos/gcc-2.8.0 sparse-checkout set --no-cone \
+            'gcc/*.c' 'gcc/*.h' 'gcc/*.y' 'gcc/*.def' 'gcc/config/i386/*'
 
           # 2. Pre-SSA Peak (releases/gcc-2.95.3)
           git clone --depth 1 --filter=blob:none --sparse --branch releases/gcc-2.95.3 \
