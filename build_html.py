@@ -10,14 +10,10 @@ from collections import defaultdict
 
 VERSION_META = [
     {
-        "tag": "gcc-2.0",
-        "era": "Early Era: Classic GCC 2.x RTL Compiler (1992)",
-        "notes": "Early GCC 2.x release in the GCC mirror repository: C parser, RTL generation, and register reload passes prior to gcc-2.95.3.",
+        "tag": "gcc-2.8.0",
+        "era": "Early Era: Classic GCC 2.8 RTL Compiler (1998)",
+        "notes": "Earliest releases/gcc-2.* tag in gcc-mirror/gcc: pure-C/Yacc parser, RTL expression expansion, register reload, and i386 machine descriptions prior to EGCS/GCC 2.95 and GIMPLE-SSA.",
         "start_files": [
-            "c-parse.y",
-            "expr.c",
-            "reload.c",
-            "toplev.c",
             "gcc/c-parse.y",
             "gcc/expr.c",
             "gcc/reload.c",
@@ -37,7 +33,7 @@ VERSION_META = [
     },
     {
         "tag": "gcc-4.8.5",
-        "era": "2nd Breakthrough: GIMPLE-SSA + Switch to C++ (2013)",
+        "era": "2nd Breakthrough: GIMPLE-SSA + Switch Toward C++ (2013)",
         "notes": "Introduced GIMPLE + SSA high-level IR before RTL and moved GCC's implementation toward C++.",
         "start_files": [
             "gcc/c/c-parser.c",
@@ -475,7 +471,7 @@ def main():
 </head>
 <body>
 <h1>GNU Compiler Collection (GCC) Architecture Timeline Explorer</h1>
-<p>Traces GCC across historical releases in <code>gcc-mirror/gcc</code>—from early GCC 2.x through pre-SSA GCC (<code>releases/gcc-2.95.3</code>) and GIMPLE-SSA (<code>releases/gcc-4.8.5</code>) to the latest resolved release—sliced to the C frontend, GIMPLE/SSA optimizers, RTL pass pipeline, and x86 (i386) machine descriptions.</p>
+<p>Traces GCC across historical releases in <code>gcc-mirror/gcc</code>—from <code>releases/gcc-2.8.0</code> through pre-SSA GCC (<code>releases/gcc-2.95.3</code>) and GIMPLE-SSA (<code>releases/gcc-4.8.5</code>) to the latest resolved release—sliced to the C frontend, GIMPLE/SSA optimizers, RTL pass pipeline, and x86 (i386) machine descriptions.</p>
 <table>
   <thead>
     <tr>
